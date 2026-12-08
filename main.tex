@@ -1,0 +1,365 @@
+\documentclass[12pt,a4paper,sans]{moderncv}
+
+\moderncvcolor{grey}
+\moderncvstyle{classic}
+
+\usepackage[utf8]{inputenc}
+\usepackage{anyfontsize}
+\usepackage[
+    scale=0.75,
+    noheadfoot,
+    nomarginpar,
+    top=1.5cm,
+    bottom=1.5cm,
+    left=1.75cm,
+    right=1.75cm,
+    % showframe, % uncomment to show how the type block is set on the page
+]{geometry}
+\recomputelengths
+
+% Underline links on screen only: link annotations are not printed
+\AtEndPreamble{\hypersetup{
+    pdfborder       = {0 0 1},
+    pdfborderstyle  = {/S/U/W 1},
+    urlbordercolor  = {0 0.4 0.8},
+    linkbordercolor = {0 0.4 0.8},
+}}
+
+\setlength{\footskip}{37pt}
+
+\firstname{Ozren}
+\familyname{Dabić}
+\title{Infrastructure Software Engineer}
+\email{dabic.ozren@gmail.com}
+\homepage{dabico.github.io}
+\social[linkedin]{dabico}
+\social[github]{dabico}
+\social[telegram]{dabico}
+
+\nopagenumbers{}
+
+\newcommand{\vspacesmall}{\vspace{0.2cm}}
+% \llap lets long labels grow into the left margin, not over the text
+\newcommand{\cvskillitem}[2]{\cvitem{\llap{\textbf{#1}:}}{#2}}
+% #5 (GPA) kept in the source but not printed
+\newcommand{\cveducationitem}[5]{
+    \cventry{#1~~}{#2}{\newline{}#3}{#4}{}{}
+}
+\newcommand{\cvsupervisingitem}[4]{
+    \cventry{#1}{#2}{#3}{#4}{}{}
+}
+\newcommand{\cvlanguageitem}{\cvskillitem}
+\newcommand{\cvlanguagedoubleitem}[4]{
+    \cvdoubleitem{\textbf{#1:}}{\texttt{#2}}{\textbf{#3:}}{\texttt{#4}}
+}
+
+\newcommand{\cvreference}[3]{%
+    \begin{minipage}[t]{0.48\linewidth}
+        {\bfseries#1}\\
+        {\slshape#2}\\
+        \emaillink{#3}
+    \end{minipage}%
+}
+
+\newcommand{\cvreferencepair}[6]{%
+    \cvitem[.75em]{}{\cvreference{#1}{#2}{#3}\hfill\cvreference{#4}{#5}{#6}}
+}
+
+\renewcommand*{\bibliographyitemlabel}{[\arabic{enumiv}]}
+
+\begin{document}
+
+\makecvtitle
+
+\section{About}
+
+Infrastructure engineer building \textbf{Kubernetes compute platforms} for
+research and AI workloads: GPU clusters on Crusoe Cloud and Google Cloud Platform,
+sandboxed runtimes, and the \textbf{Terraform}, CI/CD and \textbf{observability} around them,
+with \textbf{security} as a main focus.
+My background in back-end development and software engineering research helps
+me understand what researchers need from a platform.
+I enjoy investigating hard technical problems, learning new areas in depth along
+the way, and sharing what I find with others.
+Quality matters to me, both in my own work and in others', and I back my
+opinions with evidence.
+Open source is a big part of how I work: I send fixes upstream to the tools we
+rely on and publish our own tooling.
+% I judge my work by whether others can do theirs,
+% and get it good enough before making it great. People are comfortable coming to
+% me for help, and I take on work outside my scope when the team needs it.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Experience}
+
+\cventry{Oct 2024 -- Present~~}
+{Infrastructure Software Engineer}
+{\httpslink[JetBrains Research]{jetbrains.com/research}}
+{Belgrade, Serbia}{}
+{
+    Member of the engineering team within the
+    \httpslink[Software Engineering Research]{lp.jetbrains.com/research/software-engineering}
+    department. Started by building research prototypes for product teams,
+    then moved to platform infrastructure. Co-own the shared compute platform
+    (2 GKE clusters and a Crusoe Kubernetes GPU cluster) that runs training,
+    evaluation and AI-agent sandbox workloads for the research department.
+}
+\cvlistitem{
+    Core developer of \httpslink[\texttt{idegym}]{github.com/JetBrains/idegym},
+    an open-source \textbf{Python} platform that spins up disposable container
+    environments (a checked-out repository plus a running IntelliJ IDEA) for
+    AI agents and RL pipelines on \textbf{Kubernetes}. Built the client and server APIs,
+    multi-platform image build and publish pipelines, OpenTelemetry tracing and metrics,
+    and the Helm chart. Prepared the public release on GitHub Container Registry and PyPI.
+}
+\cvlistitem{
+    Built and operate sandboxed runtimes for untrusted AI-agent and benchmark workloads:
+    installers for \textbf{Kata Containers, gVisor and Sysbox} on both Crusoe and GKE,
+    so researchers can run Docker-in-Docker efficiently and securely.
+    Set up dedicated node pools which scale from zero on demand to cut cost,
+    secondary SSDs to speed up node bootstrap, and improved storage on Kata
+    nodes with direct volumes.
+}
+\cvlistitem{
+    Co-led the migration of GPU workloads to \textbf{Crusoe Cloud} following a
+    capacity crisis on GCP: wrote the migration plan RFC, then used Terraform
+    to provision the cluster and prepare it for multi-node GPU training over
+    InfiniBand. Integrated it into the SRE monorepo's \textbf{GitHub Actions} CI,
+    connected it to the central monitoring stack, and set up Workload Identity
+    Federation for keyless access to services on GCP. Built a private network with
+    a bastion host for the standalone GPU VMs.
+}
+\cvlistitem{
+    Set up pull-through caches for Google Artifact Registry and GHCR in
+    the Crusoe Container Registry, with \textbf{Kyverno} rewriting image
+    references to the cache, so users moved workloads from GKE to Crusoe
+    without touching their manifests. Wrote a Go pruner that adds the age
+    and tag-based retention the Crusoe registry lacked, keeping the cache size,
+    and with it storage spend, under control.
+}
+\cvlistitem{
+    Hosted \textbf{ZenML} for the research department and drove its adoption.
+    It is now the main platform researchers use to run evaluations on Kubernetes,
+    replacing per-team patchwork tooling with one standard workflow.
+    Deployed the workspace on GCP and connected it to Crusoe compute.
+    Set up \textbf{infrastructure as code} for components and team stacks,
+    onboarding a total of eight research teams from two divisions.
+}
+\cvlistitem{
+    Advocated for and rolled out \textbf{External Secrets Operator}
+    on our clusters, giving infra owners a way to distribute and manage secrets:
+    team-scoped and shared secrets synced from Google Secret Manager.
+    Wrote a Go Gin service that ESO uses to mint short-lived tokens
+    for Crusoe Container Registry.
+}
+\cvlistitem{
+    Was responsible for setting up and maintaining monitoring for our infrastructure:
+    custom \textbf{Prometheus} alerts and metric collection jobs with GPU health and
+    utilization alerts based on \textbf{NVIDIA DCGM}. Set up GCE service discovery,
+    allowing us to collect metrics and define alerts for user sandbox VMs.
+    Both were early adoptions that later became company standard.
+    Later migrated it all to SRE's Prometheus controller.
+}
+\cvlistitem{
+    Built cost and ownership guardrails for shared cloud spend: Slack budget
+    alerts via a \textbf{Cloud Run} function, scheduled orphaned-resource detection,
+    and Kyverno policies that stamp a tamper-proof \texttt{created-by} label on 20+
+    resource kinds, so every credential, volume and workload traces back to its owner.
+}
+\cvlistitem{
+    Wrote \textbf{RFCs} proposing how things get built (Crusoe integration, ZenML
+    hosting, Docker-in-Docker on Kubernetes), guides and playbooks for how we work,
+    and collected requests and technical requirements from stakeholders.
+}
+\cvlistitem{
+    Built internal tooling that makes our infrastructure easier to work with for both
+    engineers and researchers. Wrote and \httpslink[open-sourced]{github.com/JetBrains-Research/headlamp-plugins}
+    \textbf{Headlamp} plugins, % (GPU topology, network policies, in-cluster shell),
+    plus \texttt{k9s} and \texttt{kubectl} plugins that link resources to
+    AlertManager and internal Grafana dashboards.
+    % Worked on the CLI researchers use for standalone VMs.
+}
+\cvlistitem{
+    Contributed upstream to Kubernetes ecosystem projects:
+    \httpslink[Headlamp]{github.com/kubernetes-sigs/headlamp/pulls?q=is:pr+author:dabico},
+    \httpslink[Sysbox]{github.com/nestybox/sysbox-pkgr/pulls?q=is:pr+author:dabico},
+    \httpslink[Kata Containers]{github.com/kata-containers/kata-containers/pulls?q=is:pr+author:dabico},
+    \httpslink[JobSet]{github.com/kubernetes-sigs/jobset/pulls?q=is:pr+author:dabico}
+    and \httpslink[kor]{github.com/yonahd/kor/pulls?q=is:pr+author:dabico}.
+    % and \httpslink[HolmesGPT]{github.com/HolmesGPT/holmesgpt/pulls?q=is:pr+author:dabico}.
+}
+% \cvlistitem{
+%     Automated GPU node preparation with Helm-packaged DaemonSets (NVMe RAID0
+%     scratch storage, containerd pull timeouts, CA remediation, NVIDIA driver and
+%     RDMA installers) and patched the Crusoe cluster-autoscaler (Go) so node pools
+%     can scale from zero.
+% }
+% \cvlistitem{
+%     Manage GKE clusters, node pools, IAM, Workload Identity, Cloud SQL, Secret
+%     Manager and Artifact Registry in \textbf{Terraform}
+%     (200+ merged PRs across the internal infrastructure and SRE mono-repositories),
+%     with \textbf{GitHub Actions} pipelines for cluster deployments, multi-arch
+%     image builds and Helm chart releases.
+% }
+
+\cventry{Oct 2022 -- Oct 2024~~}
+{Research Software Engineer}
+{\httpslink[Software Institute]{si.usi.ch}}
+{Lugano, Switzerland}{}
+{
+    Aided the \httpslink[Software Analytics Research Team]{seart.si.usi.ch}
+    (SEART) in conducting research on the usage of machine learning for automation
+    of software development processes. This included creating tools for, and
+    conducting, empirical studies, while expanding, improving and maintaining
+    various web platforms, applications and libraries created while working
+    with the group.
+}
+\cvlistitem{
+    Lead developer of \httpslink[\textbf{GitHub Search}]{seart-ghs.si.usi.ch},
+    a platform that continuously crawls GitHub and lets researchers sample
+    repositories for empirical studies by language, size, popularity and activity.
+    The MSR paper on it has \textbf{350+ citations} from papers at venues such as
+    MSR, ASE, TSE and TOSEM, which use it to select the repositories they study.
+}
+\cvlistitem{
+    Orchestrated development of \httpslink[\textbf{Data Hub}]{seart-dh.si.usi.ch},
+    a web platform that facilitates large-scale mining of source code from open
+    source projects hosted on GitHub. Each new study reuses the platform, with no
+    collection infrastructure to build from scratch, and assembling a training
+    dataset dropped from half a month to several hours.
+}
+\cvlistitem{
+    Created \httpslink[\textbf{labeler}]{github.com/seart-group/labeler},
+    a real-time web application for collaborative manual labeling of text data,
+    replacing the Google Sheets our researchers used to label in.
+    It displays instances such as code with syntax highlighting,
+    detects disagreements between labelers automatically,
+    and allows researchers to resolve them in the UI.
+}
+\cvlistitem{
+    Implemented and maintained \textbf{Java bindings for \httpslink[\texttt{tree-sitter}]
+    {github.com/seart-group/java-tree-sitter} and \httpslink[\texttt{cloc}]
+    {github.com/seart-group/jcloc}}, both featured officially by their
+    authors (see \texttt{tree-sitter} \httpslink[website]{tree-sitter.github.io/tree-sitter/\#third-party}
+    and \httpslink[\texttt{cloc} project README]{github.com/AlDanial/cloc\#java-programmatic-interface}).
+    Used in our other projects for static analysis of mined code.
+}
+% \cvlistitem{
+%     Established crucial automated infrastructure, including database backups,
+%     project dependency updates, code quality checks, and Docker image builds
+%     and deployments.
+% }
+
+\cventry{Sep 2019 -- Dec 2019~~}
+{Back-end Developer}
+{\httpslink[Ex Machina]{exmachina.ch}}
+{Lugano, Switzerland}{}
+{
+    Was part of a development team tasked with extending and maintaining a
+    client-management web platform developed for the Zürich-based venture
+    capital firm \httpslink[Planven Entrepreneur Ventures]{planvenev.com}.
+}
+\cvlistitem{
+    Migrated the platform's search from manually concatenated query
+    strings to the Spring Data JPA Specifications API,
+    turning each search filter into a type-safe predicate that can
+    be combined with the others.
+}
+\cvlistitem{
+    Built the industry tracking section of the platform,
+    where users browse clients by industry.
+    Went beyond the back-end role and delivered the feature \textbf{full-stack},
+    from the Spring back end to the Vue web UI.
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Publications}
+
+\begin{enumerate}
+    \item \textbf{Ozren Dabić}, Emad Aghajani and Gabriele Bavota.
+    Sampling Projects in GitHub for MSR Studies. In 18th IEEE/ACM International
+    Conference on Mining Software Repositories, MSR 2021, pages 560--564. IEEE, 2021.
+    \item Rosalia Tufano, \textbf{Ozren Dabić}, Antonio Mastropaolo, Matteo Ciniselli
+    and Gabriele Bavota. Code Review Automation: Strengths and Weaknesses of the State
+    of the Art. IEEE Transactions on Software Engineering, 50(2):338--353, 2024.
+    \item Rosalia Tufano, Antonio Mastropaolo, Federica Pepe, \textbf{Ozren Dabić},
+    Massimiliano Di Penta and Gabriele Bavota. Unveiling ChatGPT's Usage in Open
+    Source Projects: A Mining-based Study. In 21st IEEE/ACM International Conference
+    on Mining Software Repositories, MSR 2024. IEEE, 2024.
+    \item \textbf{Ozren Dabić}, Rosalia Tufano and Gabriele Bavota.
+    SEART Data Hub: Streamlining Large-Scale Source Code Mining and Pre-Processing.
+    In 2024 IEEE International Conference on Software Maintenance and Evolution,
+    ICSME 2024. IEEE, 2024.
+    \item Rosalia Tufano, Alberto Martin-Lopez, Ahmad Tayeb, \textbf{Ozren Dabić},
+    Sonia Haiduc and Gabriele Bavota. Deep Learning-based Code Reviews:
+    A Paradigm Shift or a Double-Edged Sword? In 47th IEEE/ACM International
+    Conference on Software Engineering, ICSE 2025. IEEE, 2025.
+    \item Rosalia Tufano, Federica Pepe, Fiorella Zampetti, Antonio Mastropaolo,
+    \textbf{Ozren Dabić}, Massimiliano Di Penta and Gabriele Bavota. Developers
+    and Generative AI: A Study of Self-Admitted Usage in Open Source Projects.
+    Empirical Software Engineering, 31(4):108, 2026.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Education}
+
+\cveducationitem{Sep 2020 -- Oct 2022}
+{Master of Science in Software and Data Engineering}
+{USI -- Università della Svizzera italiana}
+{Lugano, Switzerland}
+{}
+
+\cveducationitem{Sep 2017 -- Jun 2020}
+{Bachelor of Science in Computer Science}
+{USI -- Università della Svizzera italiana}
+{Lugano, Switzerland}
+{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \section{Academic Supervising}
+%
+% \cvsupervisingitem{Spring 2024}
+% {A Platform to Mine Large-Scale and High-Quality Datasets for Code Review Automation}
+% {Software and Data Engineering Master Thesis}
+% {Christelle Rossier}
+%
+% \cvsupervisingitem{Spring 2023}
+% {Sampling Open Source Repositories by Mining Code-related Metrics and Repository Topics}
+% {Computer Science Bachelor Thesis}
+% {Albert Cerfeda}
+%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Skills}
+\cvskillitem{Cloud}{Google Cloud Platform, Crusoe Cloud, Nebius AI Cloud, Amazon Web Services}
+\cvskillitem{IaC}{Terraform, Helm, Kustomize}
+\cvskillitem{Orchestration}{Kubernetes, ZenML, minikube, Docker Compose}
+\cvskillitem{Containers}{Docker, Kata Containers, gVisor, Sysbox}
+\cvskillitem{Monitoring}{Prometheus, AlertManager, Loki, Tempo, Grafana, NVIDIA DCGM}
+\cvskillitem{CI/CD}{GitHub Actions, Dependabot, Skaffold, pre-commit}
+\cvskillitem{Prog. Lang}{Python, Go, Bash, Kotlin, Java, JavaScript}
+% \cvskillitem{Frameworks}{Spring Boot, Ktor, Express.js, Vue}
+% \cvskillitem{Databases}{PostgreSQL, MySQL, MongoDB}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Spoken Languages}
+\cvlanguagedoubleitem{English}{C2}{Serbian}{C2}
+\cvlanguagedoubleitem{German}{B2}{Italian}{A1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{References}
+\cvreferencepair
+{Vladyslav Fedorishchev}{Team Lead at JetBrains Research}{vladyslav.fedorishchev@jetbrains.com}
+{Valentin Fondaratov}{Team Lead at JetBrains InnoHub}{valentin.fondaratov@jetbrains.com}
+
+\cvreferencepair
+{Timofey Bryksin}{Department Lead at JetBrains Research}{timofey.bryksin@jetbrains.com}
+{Prof. Dr. Gabriele Bavota}{Full Professor at USI}{gabriele.bavota@usi.ch}
+
+\end{document}
